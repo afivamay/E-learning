@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kuis Programming</title>
+</head>
+<body>
+    <h1>Selamat datang di Kuis Programming!</h1>
+    <form action="/cekjawaban" method="post">
+        {% for nomor, data in pertanyaan.items() %}
+            <h3>Soal {{ nomor }} ({{ data.bahasa }}):</h3>
+            <p>{{ data.soal }}</p>
+            <input type="text" name="jawaban">
+            <input type="hidden" name="nomor_soal" value="{{ nomor }}">
+            <br><br>
+        {% endfor %}
+        <button type="submit">Cek Jawaban</button>
+    </form>
+</body>
+</html>
